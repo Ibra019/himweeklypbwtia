@@ -1,12 +1,12 @@
+
 <?php
 
 use App\Http\Controllers\BeritaController;
 use App\Http\Controllers\MahasiswaController;
 use Illuminate\Support\Facades\Route;
 
-
 Route::get('/', function () {
-    return view('home',[
+    return view('home', [
         "title" => "Home",
     ]);
 });
@@ -27,12 +27,11 @@ Route::get('/contact', function () {
     ]);
 });
 
-
-     
-
 Route::get('/berita', [BeritaController::class, 'tampildata']);
-   
-// routing untuk handling 1 berita tunggal
-Route::get('/berita/{slug}', [BeritaController::class, 'tampilberitatunggal']);
 
-Route::get('/datamahasiswa',[MahasiswaController::class,'index'])->name('datamahasiswa');
+// Routing mahasiswa
+Route::get('/mahasiswa', [MahasiswaController::class, 'index'])->name('mahasiswa');
+
+Route::get('/tambahmahasiswa', [MahasiswaController::class, 'tambahmahasiswa'])->name('tambahmahasiswa');
+
+Route::post('/insertmahasiswa', [MahasiswaController::class, 'insertmahasiswa'])->name('insertmahasiswa');

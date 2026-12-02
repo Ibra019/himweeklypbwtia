@@ -27,5 +27,6 @@ class MahasiswaSeeder extends Seeder
                 'foto' => 'images/LAs.jpg',
             ],
         ]);
+        
     }
 }
