@@ -5,7 +5,7 @@
     <div class="container mt-4">
         <h1>Data Mahasiswa</h1>
 
-        <a href="/tambahmahasiswa" type="button" class="btn btn-success mt-4">
+        <a href="/tambahmahasiswa" class="btn btn-success mt-4">
             Tambah Data
         </a>
 
@@ -31,23 +31,37 @@
 
             <tbody>
                 @foreach ($datas as $data)
-                <tr>
-                    <th>{{ $loop->iteration }}</th>
-                    <td>{{ $data->nama }}</td>
-                    <td>{{ $data->nim }}</td>
-                    <td>{{ $data->prodi }}</td>
-                    <td>{{ $data->email }}</td>
-                    <td>{{ $data->nohp }}</td>
-                    <td>
-                        <img src="{{ asset($data->foto) }}"
-                             alt="Foto {{ $data->nama }}"
-                             width="60" height="60">
-                    </td>
-                    <td>
-                        <button class="btn btn-primary">Edit</button>
-                        <button class="btn btn-danger">Delete</button>
-                    </td>
-                </tr>
+                    <tr>
+                        <th>{{ $loop->iteration }}</th>
+                        <td>{{ $data->nama }}</td>
+                        <td>{{ $data->nim }}</td>
+                        <td>{{ $data->prodi }}</td>
+                        <td>{{ $data->email }}</td>
+                        <td>{{ $data->nohp }}</td>
+                        <td>
+                            <img src="{{ asset($data->foto) }}"
+                                 alt="Foto {{ $data->nama }}"
+                                 width="60" height="60">
+                        </td>
+                        <td>
+                            <a href="/tampildata/{{ $data->id }}"
+                               class="btn btn-primary">
+                                Edit
+                            </a>
+
+                            <form action="{{ route('deletemahasiswa', $data->id) }}"
+                                  method="POST"
+                                  style="display: inline;"
+                                  onsubmit="return confirm('Apakah Anda yakin ingin menghapus data ini?')">
+                                @csrf
+                                @method('DELETE')
+
+                                <button type="submit" class="btn btn-danger">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
                 @endforeach
             </tbody>
         </table>

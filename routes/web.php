@@ -26,12 +26,18 @@ Route::get('/contact', function () {
         "title" => "Contact",
     ]);
 });
-
+//Routing Berita
 Route::get('/berita', [BeritaController::class, 'tampildata']);
 
-// Routing mahasiswa
+// Routing  Data mahasiswa
 Route::get('/mahasiswa', [MahasiswaController::class, 'index'])->name('mahasiswa');
 
 Route::get('/tambahmahasiswa', [MahasiswaController::class, 'tambahmahasiswa'])->name('tambahmahasiswa');
 
 Route::post('/insertmahasiswa', [MahasiswaController::class, 'insertmahasiswa'])->name('insertmahasiswa');
+/// update
+Route::get('/tampildata/{id}', [MahasiswaController::class, 'tampildata'])->name('tampildata');
+
+Route::post('/editmahasiswa/{id}', [MahasiswaController::class, 'editmahasiswa'])->name('editmahasiswa');
+// Routing Delete Data
+Route::delete('/deletemahasiswa/{id}', [MahasiswaController::class, 'deletemahasiswa'])->name('deletemahasiswa');
