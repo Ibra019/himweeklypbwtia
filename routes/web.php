@@ -1,9 +1,12 @@
-
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BeritaController;
 use App\Http\Controllers\MahasiswaController;
+use App\Http\Middleware\CekLogin;
 use Illuminate\Support\Facades\Route;
+
+// ================= FRONTEND =================
 
 Route::get('/', function () {
     return view('home', [
@@ -26,18 +29,49 @@ Route::get('/contact', function () {
         "title" => "Contact",
     ]);
 });
-//Routing Berita
+
+// Routing Berita
 Route::get('/berita', [BeritaController::class, 'tampildata']);
 
-// Routing  Data mahasiswa
-Route::get('/mahasiswa', [MahasiswaController::class, 'index'])->name('mahasiswa');
 
-Route::get('/tambahmahasiswa', [MahasiswaController::class, 'tambahmahasiswa'])->name('tambahmahasiswa');
+// ================= LOGIN =================
 
-Route::post('/insertmahasiswa', [MahasiswaController::class, 'insertmahasiswa'])->name('insertmahasiswa');
-/// update
-Route::get('/tampildata/{id}', [MahasiswaController::class, 'tampildata'])->name('tampildata');
+Route::get('/login', [AuthController::class, 'login'])
+    ->name('login');
 
-Route::post('/editmahasiswa/{id}', [MahasiswaController::class, 'editmahasiswa'])->name('editmahasiswa');
-// Routing Delete Data
-Route::delete('/deletemahasiswa/{id}', [MahasiswaController::class, 'deletemahasiswa'])->name('deletemahasiswa');
+Route::post('/proseslogin', [AuthController::class, 'proseslogin'])
+    ->middleware('throttle:5,1')
+    ->name('proseslogin');
+
+
+// ================= BACKEND =================
+
+Route::middleware([CekLogin::class])->group(function () {
+
+    // Menampilkan data mahasiswa
+    Route::get('/mahasiswa', [MahasiswaController::class, 'index'])
+        ->name('mahasiswa');
+
+    // Tambah mahasiswa
+    Route::get('/tambahmahasiswa', [MahasiswaController::class, 'tambahmahasiswa'])
+        ->name('tambahmahasiswa');
+
+    Route::post('/insertmahasiswa', [MahasiswaController::class, 'insertmahasiswa'])
+        ->name('insertmahasiswa');
+
+    // Edit mahasiswa
+    Route::get('/tampildata/{id}', [MahasiswaController::class, 'tampildata'])
+        ->name('tampildata');
+
+    Route::post('/editmahasiswa/{id}', [MahasiswaController::class, 'editmahasiswa'])
+        ->name('editmahasiswa');
+
+    // Hapus mahasiswa
+    Route::delete('/deletemahasiswa/{id}', [MahasiswaController::class, 'deletemahasiswa'])
+        ->name('deletemahasiswa');
+
+    // Logout
+    Route::post('/logout', [AuthController::class, 'logout'])
+        ->name('logout');
+
+});
